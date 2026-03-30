@@ -1,0 +1,172 @@
+:root {
+  /* Colors - Primary */
+  --primary-blue: hsl(215, 51%, 70%);
+  --primary-cyan: hsl(178, 100%, 50%);
+
+  /* Colors - Neutral */
+  --bg-main: hsl(217, 54%, 11%);
+  --bg-card: hsl(216, 50%, 16%);
+  --line-color: hsl(215, 32%, 27%);
+  --text-white: hsl(0, 0%, 100%);
+
+  /* Typography */
+  --font-main: "Outfit";
+  --fs-body: 1.125rem; /* Có thể dùng 1.125rem để chuyên nghiệp hơn */
+
+  /* Font Weights */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-bold: 600;
+}
+
+/* 2. RESET CSS CƠ BẢN (Nên luôn có trong mọi project) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  background-color: var(--bg-main);
+  color: var(--primary-blue); /* Màu chữ mặc định thường là màu xanh nhạt */
+
+  /* Căn giữa card ra giữa màn hình */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 375px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  gap: 1.3rem;
+  box-shadow: 10px 20px 60px 1px rgba(44, 231, 245, 0.6);
+}
+
+.card-img {
+  position: relative;
+  cursor: pointer;
+}
+
+.img-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: 0.3s ease;
+  cursor: pointer;
+  background-color: hsla(178, 100%, 50%, 0.2);
+  border-radius: 1rem;
+}
+
+.card-img:hover .img-hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.card-img > img {
+  width: 100%;
+  display: block;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+h1 {
+  font-size: 1.2rem;
+  font-family: var(--fw-bold);
+  color: var(--text-white);
+}
+
+.number {
+  letter-spacing: 0.1rem;
+}
+
+.card-p {
+  font-size: 1rem;
+  color: rgb(83, 96, 130);
+  line-height: 1.6rem;
+}
+
+.card-icon {
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-icon-left {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.span-left {
+  padding-left: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--primary-cyan);
+}
+
+.img-left {
+  width: 10%;
+}
+
+.card-icon-right {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.span-right {
+  font-size: 0.9rem;
+}
+
+.img-right {
+  padding-right: 1rem;
+}
+
+.card-avatar {
+  display: flex;
+  align-items: center;
+}
+
+.img-avatar {
+  width: 11%;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.p-avatar {
+  font-size: 0.9rem;
+  padding-left: 1rem;
+}
+
+.span-avatar {
+  font-size: 0.9rem;
+  color: var(--text-white);
+}
+
+hr {
+  height: 10px;
+  border: none;
+  border-top: 1px solid var(--line-color);
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 350px;
+  }
+}
